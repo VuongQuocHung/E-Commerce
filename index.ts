@@ -11,6 +11,12 @@ app.set('view engine', 'pug');
 // Thiết lập file tĩnh
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.get("/admin/dashboard", (req : Request, res : Response) => {
+  res.render("admin/pages/dashboard", {
+    pageTitle: "Tổng quan"
+  });
+});
+
 app.get("/", (req : Request, res : Response) => {
   res.render("client/pages/home", {
     pageTitle: "Trang Chủ"
