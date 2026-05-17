@@ -1,5 +1,7 @@
-import express, { Request, Response } from 'express'
-import path from 'path/win32';
+import express from 'express'
+import path from 'path';
+import adminRoutes from "./routes/admin/index.route";
+import clientRoutes from "./routes/client/index.route";
 
 const app = express()
 const port = 3000
@@ -11,17 +13,8 @@ app.set('view engine', 'pug');
 // Thiết lập file tĩnh
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.get("/admin/dashboard", (req : Request, res : Response) => {
-  res.render("admin/pages/dashboard", {
-    pageTitle: "Tổng quan"
-  });
-});
-
-app.get("/", (req : Request, res : Response) => {
-  res.render("client/pages/home", {
-    pageTitle: "Trang Chủ"
-  });
-});
+app.use("/admin", adminRoutes);
+app.use("/", clientRoutes);
 
 app.listen(port, () => {
   console.log(`Đang chạy ở cổng ${port}`)
