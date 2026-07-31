@@ -1,7 +1,7 @@
 .startbar.d-print-none
   // start brand
   .brand
-    a.logo(href="index.html")
+    a.logo(href=`/${pathAdmin}/dashboard`)
       span
         img.logo-sm(
           alt="logo-small" 
@@ -32,55 +32,30 @@
             span Main Menu
           li.nav-item
             a.nav-link(
-              aria-controls="sidebarDashboards" 
-              aria-expanded="false" 
-              role="button" 
-              data-bs-toggle="collapse" 
-              href="#sidebarDashboards"
+              href=`/${pathAdmin}/dashboard`
               )
               i.iconoir-home-simple.menu-icon
-              span Dashboards
-            #sidebarDashboards.collapse
-              ul.nav.flex-column
-                li.nav-item
-                  a.nav-link(href="index.html") Analytics
-                // end nav-item
-                li.nav-item
-                  a.nav-link(href="ecommerce-index.html") Ecommerce
-                // end nav-item
-              // end nav
-            // end startbarDashboards
+              span Tổng quan
           // end nav-item
           li.nav-item
             a.nav-link(
-              aria-controls="sidebarApplications" 
+              aria-controls="sidebarBlog" 
               aria-expanded="false" 
               role="button" 
               data-bs-toggle="collapse" 
-              href="#sidebarApplications"
+              href="#sidebarBlog"
               )
               i.iconoir-view-grid.menu-icon
-              span Applications
-            #sidebarApplications.collapse
+              span Bài viết
+            #sidebarBlog.collapse
               ul.nav.flex-column
                 li.nav-item
                   a.nav-link(
-                    aria-controls="sidebarAnalytics" 
-                    aria-expanded="false" 
-                    role="button" 
-                    data-bs-toggle="collapse" 
+
                     href="#sidebarAnalytics"
                     )
-                    span Analytics
-                  #sidebarAnalytics.collapse
-                    ul.nav.flex-column
-                      li.nav-item
-                        a.nav-link(href="analytics-customers.html") Customers
-                      // end nav-item
-                      li.nav-item
-                        a.nav-link(href="analytics-reports.html") Reports
-                      // end nav-item
-                    // end nav
+                    span Tạo bài viết
+
                 // end nav-item
                 li.nav-item
                   a.nav-link(
