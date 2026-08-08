@@ -1,6 +1,6 @@
 extends ../layouts/default.pug
 
-block main 
+block main
   .row.justify-content-center
     .col-md-6.col-lg-4
       .card
@@ -489,6 +489,8 @@ block main
       // end card
     // end col
   // end row
-        
 
+block js 
+  script(src="/admin/assets/libs/apexcharts/apexcharts.min.js")
+  script(src="/admin/assets/js/pages/index.init.js")
 

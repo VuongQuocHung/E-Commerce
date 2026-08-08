@@ -6,6 +6,8 @@ html(
   lang="en"
   )
   head
+    script. 
+      const pathAdmin = "#{pathAdmin}";
     meta(charset="utf-8")
     title #{pageTitle}
     meta(
@@ -24,6 +26,9 @@ html(
       content="IE=edge" 
       http-equiv="X-UA-Compatible"
       )
+    // Notyf 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+
     // App favicon
     link(
       href="/admin/assets/images/favicon.ico" 
@@ -53,7 +58,7 @@ html(
     // Top Bar Start
     include ../partials/topbar.pug
     // Top Bar End
-    
+
     // leftbar-tab-menu
     include ../partials/startbar.pug
     // end startbar
@@ -66,24 +71,30 @@ html(
         .container-xxl
           block main 
         // End MAIN
- 
+
         // Start Rightbar
         include ../partials/start-rightbar.pug
         // end Rightbar
-        
+
         // Start Footer
         include ../partials/footer.pug
         // end footer
-      // end page content
-    // end page-wrapper
-    // Javascript
-    // vendor js
-    script(src="/admin/assets/libs/bootstrap/js/bootstrap.bundle.min.js")
-    script(src="/admin/assets/libs/simplebar/simplebar.min.js")
-    script(src="/admin/assets/libs/apexcharts/apexcharts.min.js")
-    script(src="/admin/assets/data/stock-prices.js")
-    script(src="/admin/assets/libs/jsvectormap/js/jsvectormap.min.js")
-    script(src="/admin/assets/libs/jsvectormap/maps/world.js")
-    script(src="/admin/assets/js/pages/index.init.js")
-    script(src="/admin/assets/js/app.js")
+        // end page content
+        // end page-wrapper
+        // Javascript
+        // vendor js
+
+        // notyf
+        script(src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js")
+
+        
+        script(src="/admin/assets/libs/bootstrap/js/bootstrap.bundle.min.js")
+        script(src="/admin/assets/libs/simplebar/simplebar.min.js")
+        script(src="/admin/assets/data/stock-prices.js")
+        script(src="/admin/assets/libs/jsvectormap/js/jsvectormap.min.js")
+        script(src="/admin/assets/libs/jsvectormap/maps/world.js")
+        script(src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js")
+        block js 
+        script(src="/admin/assets/js/app.js")
+        script(src="/admin/assets/js/main.js")
   // end body

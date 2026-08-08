@@ -1,0 +1,45 @@
+extends ../layouts/default.pug
+include ../mixins/options.pug
+
+block main 
+  .card
+    .card-header
+      .row.align-items-center
+        .col
+          h4.card-title #{pageTitle}
+        // end col
+      // end row
+    // end card-header
+    .card-body.pt-0
+      form(id="blogCategoryCreateForm")
+        .row 
+          .col-mg-6.col-lg-6
+            .mb-3
+              label.form-label(for="name") Tên danh mục
+              input.form-control(
+                type="text"
+                id="name"
+                name="Name"
+                )
+          .col-mg-6.col-lg-6
+            .mb-3
+              label.form-label(for="parent") Danh mục cha
+              select.form-control(
+                id="name"
+                name="parent"
+                )
+                option(value="") -- Chọn danh mục -- 
+                +options(categoryList, 0)
+
+
+          .col-mg-12.col-lg-12
+            .mb-3
+              label.form-label(for="description") Mô tả
+              textarea.form-control(
+                id="description"
+                name="description"
+                )
+        button.btn.btn-primary(type="submit") Tạo mới
+        a.btn.btn-danger.ms-1(href=`/${pathAdmin}/blog/category`) Hủy
+    // end card-body
+  // end card
