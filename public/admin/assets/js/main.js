@@ -1,4 +1,4 @@
-// Khởi tạo Notyf // Create an instance of Notyf
+// Khởi tạo Notyf
 var notyf = new Notyf({
   duration: 3000,
   position: {
@@ -21,7 +21,7 @@ if(notifyData){
 }
 
 const drawNotify = (type, message) => {
-  sessionStorage.setItem("notyf", JSON.stringify({
+  sessionStorage.setItem("notify", JSON.stringify({
     type: type,
     message: message
   }))
@@ -36,17 +36,26 @@ if(blogCategoryCreateForm){
     .addField('#name', [
       {
         rule: 'required',
-        errorMessage: 'Vui lòng nhập tên danh mục'
+        errorMessage: 'Vui lòng nhập tên danh mục!',
+      },
+    ]) 
+    .addField('#slug', [
+      {
+        rule: 'required',
+        errorMessage: 'Vui lòng nhập đường dẫn!',
       },
     ]) 
     .onSuccess((event) => {
       const name = event.target.Name.value; // dùng Name để tránh trung với thuộc tính name sẵn có của form
       const parent = event.target.parent.value;
       const description = event.target.description.value;
+      const slug = event.target.slug.value;
+
       const formData = new FormData();
       formData.append("name", name);
       formData.append("parent", parent);
       formData.append("description", description);
+      formData.append("slug", slug);
 
       fetch(`/admin/blog/category/create`, {
         method: "POST",
@@ -55,11 +64,10 @@ if(blogCategoryCreateForm){
         .then(res => res.json())
         .then(data => {
           if(data.code == 'success'){
-            notyf.success(data.message);
-            window.location.reload(); // reload lại trang
-          } else {
             drawNotify(data.code, data.message);
             window.location.reload(); // reload lại trang
+          } else {
+            notyf.error(data.message);
           }
         })
     }) 

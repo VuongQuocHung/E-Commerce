@@ -23,6 +23,12 @@ block main
                 )
           .col-mg-6.col-lg-6
             .mb-3
+              label.form-label(for="name") Đường dẫn *
+              .input-group
+                button.btn.btn-outline-info Tự động
+                input.form-control(id='slug' type='text' name='slug')
+          .col-mg-6.col-lg-6
+            .mb-3
               label.form-label(for="parent") Danh mục cha
               select.form-control(
                 id="name"
