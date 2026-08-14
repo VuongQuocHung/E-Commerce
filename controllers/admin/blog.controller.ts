@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import CategoryBlog from "../../models/category-blog.model";
 import buildCategoryTree from "../../helpers/category.helper";
+import slugify from "slugify";
 
 export const category = (req : Request, res : Response) => {
   res.render("admin/pages/blog-category", {
@@ -20,22 +21,37 @@ export const createCategory = async (req : Request, res : Response) => {
 };
 
 export const createCategoryPost = async (req : Request, res : Response) => {
-  const existSlug = await CategoryBlog.findOne({
-    slug: req.body.slug
-  });
+  try {
+    const existSlug = await CategoryBlog.findOne({
+      slug: req.body.slug
+    });
 
-  if(existSlug){
+    if(existSlug){
+      res.json({
+        code: "error",
+        message: "Đường dẫn đã tồn tại!"
+      });
+      return;
+    }
+
+    req.body.search = slugify(`${req.body.name} ${req.body.slug}`, {
+      replacement:' ',
+      lower: true
+    });
+
+    const newRecord = new CategoryBlog(req.body);
+    await newRecord.save();
+
+    res.json({
+      code: "success",
+      message: "Tạo danh mục thành công"
+    })
+
+  } catch(error){
+    console.log(error);
     res.json({
       code: "error",
-      message: "Đường dẫn đã tồn tại!"
-    });
-    return;
+      message: "Dữ liệu không hợp lệ!"
+    })
   }
-  const newRecord = new CategoryBlog(req.body);
-  await newRecord.save();
-
-  res.json({
-    code: "success",
-    message: "Tạo danh mục thành công"
-  })
 }

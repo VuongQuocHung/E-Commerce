@@ -51,12 +51,14 @@ if (blogCategoryCreateForm) {
       const parent = event.target.parent.value;
       const description = event.target.description.value;
       const slug = event.target.slug.value;
+      const status = event.target.status.value;
 
       const formData = new FormData();
       formData.append("name", name);
       formData.append("parent", parent);
       formData.append("description", description);
       formData.append("slug", slug);
+      formData.append("status", status);
 
       fetch(`/admin/blog/category/create`, {
         method: "POST",

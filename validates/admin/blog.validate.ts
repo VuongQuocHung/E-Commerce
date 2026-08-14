@@ -15,6 +15,7 @@ export const createCategoryPost = (req : Request, res : Response, next: NextFunc
       }),
     parent: Joi.string().allow(''),
     description: Joi.string().allow(''),
+    status: Joi.string().allow('')
   })
 
   const { error } = schema.validate(req.body);

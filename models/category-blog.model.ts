@@ -6,6 +6,20 @@ const schema = new mongoose.Schema(
     parent: String,
     description: String,
     slug: String,
+    status: {
+      type: String,
+      enum: ["active", "inactive"],
+      default: "active"
+    },
+    view: {
+      type: Number,
+      default: 0
+    },
+    deleted: {
+      type: Boolean,
+      default: false
+    },
+    search: String
   },
   {
     timestamps: true, // Tự động sinh ra trường createdAt và updatedAt
