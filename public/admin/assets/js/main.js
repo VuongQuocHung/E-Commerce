@@ -9,12 +9,12 @@ var notyf = new Notyf({
 });
 
 const notifyData = sessionStorage.getItem('notify');
-if(notifyData){
+if (notifyData) {
   const notify = JSON.parse(notifyData);
-  if(notify.type == "success"){
+  if (notify.type == "success") {
     notyf.success(notify.message);
   }
-  if(notify.type == "error"){
+  if (notify.type == "error") {
     notyf.error(notify.message);
   }
   sessionStorage.removeItem('notify');
@@ -28,23 +28,24 @@ const drawNotify = (type, message) => {
 }
 // Hết khởi tạo Notyf
 
+// BlogCategoryCreateForm
 const blogCategoryCreateForm = document.querySelector("#blogCategoryCreateForm");
-if(blogCategoryCreateForm){
+if (blogCategoryCreateForm) {
   const validator = new JustValidate('#blogCategoryCreateForm');
-  
+
   validator
     .addField('#name', [
       {
         rule: 'required',
         errorMessage: 'Vui lòng nhập tên danh mục!',
       },
-    ]) 
+    ])
     .addField('#slug', [
       {
         rule: 'required',
         errorMessage: 'Vui lòng nhập đường dẫn!',
       },
-    ]) 
+    ])
     .onSuccess((event) => {
       const name = event.target.Name.value; // dùng Name để tránh trung với thuộc tính name sẵn có của form
       const parent = event.target.parent.value;
@@ -63,12 +64,49 @@ if(blogCategoryCreateForm){
       })
         .then(res => res.json())
         .then(data => {
-          if(data.code == 'success'){
+          if (data.code == 'success') {
             drawNotify(data.code, data.message);
             window.location.reload(); // reload lại trang
           } else {
             notyf.error(data.message);
           }
         })
-    }) 
+    })
 }
+// Hết BlogCategoryCreateForm
+
+// Button Generate Slug 
+const btnGenerateSlug = document.querySelector("[btn-generate-slug]");
+if (btnGenerateSlug) {
+  btnGenerateSlug.addEventListener("click", () => {
+    const modelName = btnGenerateSlug.getAttribute("btn-generate-slug");
+    const from = btnGenerateSlug.getAttribute("from");
+    const to = btnGenerateSlug.getAttribute("to");
+    const string = document.querySelector(`[name="Name"]`).value;
+
+    const dataFinal = {
+      string: string,
+      modelName: modelName
+    };
+
+    fetch(`/${pathAdmin}/helper/generate-slug`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(dataFinal)
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.code == "error") {
+          notyf.error(data.message);
+        }
+
+        if (data.code == "success") {
+          document.querySelector(`[name="${to}"]`).value = data.slug;
+        }
+      });
+  })
+}
+// Hết Button Generate Slug 
+

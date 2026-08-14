@@ -19,6 +19,9 @@ connectDB();
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'pug');
 
+// Cho phép FE gửi dữ liệu cho BE ở dạng JSON 
+app.use(express.json());
+
 // Thiết lập file tĩnh
 app.use(express.static(path.join(__dirname, 'public')));
 
