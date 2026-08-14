@@ -20,6 +20,21 @@ if (notifyData) {
   sessionStorage.removeItem('notify');
 }
 
+// Hết Notyf 
+
+// Init TinyMCE
+const initTinyMCE = (selector) => {
+  tinymce.init({
+    selector: selector || '[textarea-mce]',
+    plugins: ["anchor", "link", "charmap", "code", "codesample", "emoticons", "image", "insertdatetime", "lists", "advlist", "fullscreen", "media", "preview", "quickbars", "searchreplace", "table", "wordcount"],
+    toolbar: 'undo redo | styles | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image media fullscreen preview searchreplace | table tabledelete | tableprops tablerowprops tablecellprops | tableinsertrowbefore tableinsertrowafter tabledeleterow | tableinsertcolbefore tableinsertcolafter tabledeletecol',
+    quickbars_selection_toolbar: 'bold italic underline | blocks | bullist numlist | blockquote quicklink',
+  });
+}
+initTinyMCE();
+// End Init TinyMCE
+
+
 const drawNotify = (type, message) => {
   sessionStorage.setItem("notify", JSON.stringify({
     type: type,
@@ -49,7 +64,7 @@ if (blogCategoryCreateForm) {
     .onSuccess((event) => {
       const name = event.target.Name.value; // dùng Name để tránh trung với thuộc tính name sẵn có của form
       const parent = event.target.parent.value;
-      const description = event.target.description.value;
+      const description = tinymce.get("description").getContent();
       const slug = event.target.slug.value;
       const status = event.target.status.value;
 

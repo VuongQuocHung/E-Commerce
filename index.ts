@@ -27,6 +27,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Tạo biến toàn cục trong file PUG
 app.locals.pathAdmin = pathAdmin
+app.locals.tinyMceApiKey = process.env.API_KEY_TinyMCE; 
 
 app.use(`/${pathAdmin}`, adminRoutes)
 app.use("/", clientRoutes);
