@@ -31,16 +31,20 @@ block main
                   th Lượt xem
                   th.text-end Hành động
               tbody
-                tr
-                  td 1
-                  td Danh mục 1 - 1
-                  td Danh mục 1
-                  td 
-                    span(class="badge bg-success") Hoạt động
-                  td 0
-                  td.text-end
-                    a(href="#")
-                      i.las.la-pen.text-secondary.fs-18
-                    a(href="#")
-                      i.las.la-trash-alt.text-secondary.fs-18
+                each item, index in recordList 
+                  tr
+                    td #{index + 1}
+                    td #{item.name}
+                    td #{item.parentName}
+                    td 
+                      if (item.status == "active")
+                        span(class="badge bg-success") Hoạt động
+                      else if (item.status == "inactive")
+                        span(class="badge bg-danger") Tạm dừng
+                    td #{item.view}
+                    td.text-end
+                      a(href="#")
+                        i.las.la-pen.text-secondary.fs-18
+                      a(href="#")
+                        i.las.la-trash-alt.text-secondary.fs-18
   // end row
