@@ -1,0 +1,73 @@
+extends ../layouts/default.pug
+include ../mixins/options.pug
+
+block main
+  .card
+    .card-header
+      .row.align-items-center
+        .col
+          h4.card-title #{pageTitle}
+        // end col
+      // end row
+    // end card-header
+    .card-body.pt-0
+      form(id="blogCategoryEditForm")
+        input(type="hidden" name="id" value=category.id)
+        .row
+          .col-md-6.col-lg-6
+            .mb-3
+              label.form-label(for="name") Tên danh mục *
+              input.form-control(
+                type="text"
+                id="name"
+                name="name"
+                value=category.name
+                )
+          .col-md-6.col-lg-6
+            .mb-3
+              label.form-label(for="slug") Đường dẫn *
+              .input-group
+                span.btn.btn-outline-info(
+                  btn-generate-slug="CategoryBlog"
+                  from="name"
+                  to="slug"
+                  ) Tự động
+                input.form-control(
+                  id="slug" 
+                  type="text" 
+                  name="slug" 
+                  value=category.slug
+                  )
+          .col-md-6.col-lg-6
+            .mb-3
+              label.form-label(for="parent") Danh mục cha
+              select.form-control(
+                id="parent"
+                name="parent"
+                )
+                option(value="") -- Chọn danh mục --
+                +options(categoryList, 0, category.parent)
+          .col-md-6.col-lg-6
+            .mb-3
+              label.form-label(for="status") Trạng thái
+              select.form-select(id="status" name="status")
+                option(
+                  value="active"
+                  selected=category.status == 'active'
+                  ) Hoạt động
+                option(
+                  value="inactive"
+                  selected=category.status == 'inactive'
+                  ) Tạm dừng
+          .col-md-12.col-lg-12
+            .mb-3
+              label.form-label(for="description") Mô tả 
+              textarea.form-control(
+                id="description"
+                name="description"
+                textarea-mce
+                ) #{category.description}
+        button.btn.btn-primary(type="submit") Cập nhật
+        a.btn.btn-danger.ms-1(href=`/${pathAdmin}/blog/category`) Hủy
+    // end card-body
+  // end card

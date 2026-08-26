@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import CategoryBlog from "../../models/category-blog.model";
 import buildCategoryTree from "../../helpers/category.helper";
+import { pathAdmin } from "../../configs/variable.config";
 import slugify from "slugify";
 
 export const category = async (req : Request, res : Response) => {
@@ -29,7 +30,6 @@ export const category = async (req : Request, res : Response) => {
 export const createCategory = async (req : Request, res : Response) => {
   const categoryList = await CategoryBlog.find({});
   const categoryTree = buildCategoryTree(categoryList, "");
-  console.log(categoryTree)
   res.render("admin/pages/blog-category-create", {
     pageTitle: "Tạo danh mục bài viết",
     categoryList: categoryTree,
@@ -61,6 +61,77 @@ export const createCategoryPost = async (req : Request, res : Response) => {
     res.json({
       code: "success",
       message: "Tạo danh mục thành công"
+    })
+
+  } catch(error){
+    console.log(error);
+    res.json({
+      code: "error",
+      message: "Dữ liệu không hợp lệ!"
+    })
+  }
+}
+
+export const editCategory = async (req : Request, res : Response) => {
+  try {
+    const id = await CategoryBlog.findById(req.params.id);
+    const category = await CategoryBlog.findById(id);
+    if(!category){
+      res.redirect("/admin/blog/category");
+      return;
+    }
+
+    const categoryList = await CategoryBlog.find({});
+    const categoryTree = buildCategoryTree(categoryList, "");
+
+    res.render("admin/pages/blog-category-edit", {
+      pageTitle: "Chỉnh sửa danh mục bài viết",
+      category: category,
+      categoryList: categoryTree,
+    });
+  } catch (error) {
+    console.log(error);
+    res.redirect(`/${pathAdmin}/blog/category`);
+  }
+};
+
+export const editCategoryPatch = async (req : Request, res : Response) => {
+  try {
+    const id = req.params.id;
+    
+    const category = await CategoryBlog.findById(id);
+
+    if(!category){
+      res.json({
+        code: "error",
+        message: "Danh mục bài viết không tồn tại!"
+      });
+      return;
+    }
+
+    const existSlug = await CategoryBlog.findOne({
+      _id: { $ne: id }, // not equal
+      slug: req.body.slug
+    });
+
+    if(existSlug) {
+      res.json({
+        code: "error",
+        message: "Đường dẫn đã tồn tại!"
+      });
+      return;
+    }
+
+    req.body.search = slugify(`${req.body.name} ${req.body.slug}`, {
+      replacement:' ',
+      lower: true
+    });
+
+
+    await CategoryBlog.findByIdAndUpdate(id, req.body);
+    res.json({
+      code: "success",
+      message: "Cập nhật danh mục thành công"
     })
 
   } catch(error){

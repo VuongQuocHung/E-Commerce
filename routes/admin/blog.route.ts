@@ -12,7 +12,10 @@ const upload = multer();
 router.get("/category", blogController.category);
 
 router.get("/category/create", blogController.createCategory);
-
 router.post("/category/create", upload.none(), blogValidate.createCategoryPost, blogController.createCategoryPost);
+
+router.get("/category/edit/:id", blogController.editCategory);
+router.patch("/category/edit/:id", upload.none(), blogValidate.createCategoryPost, blogController.editCategoryPatch);
+
 
 export default router;
