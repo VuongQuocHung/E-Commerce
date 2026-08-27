@@ -5,10 +5,24 @@ import { pathAdmin } from "../../configs/variable.config";
 import slugify from "slugify";
 
 export const category = async (req : Request, res : Response) => {
-  const recordList: any = await CategoryBlog
-    .find({
-      deleted: false
+  const find:  {
+    deleted: boolean,
+    search?: RegExp 
+  } = {
+    deleted: false
+  };
+
+  if(req.query.keyword) {
+    const keyword = slugify(`${req.query.keyword}`, {
+      replacement: ' ',
+      lower: true, // Chữ thường
     })
+    const keywordRegex = new RegExp(keyword, "i"); // Khởi tạo bộ tìm kiếm
+    find.search = keywordRegex;
+  }
+
+  const recordList: any = await CategoryBlog
+    .find(find)
     .sort({
       createAt: "desc"
     });

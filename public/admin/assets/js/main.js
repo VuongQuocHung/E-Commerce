@@ -204,4 +204,26 @@ if(listButtonApi.length > 0){
 }
 // End Button Api 
 
+// Form Search 
+const formSearch = document.querySelector("[formSearch]");
+if(formSearch) {
+  const url = new URL(location.href);
+  formSearch.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const value = e.target.keyword.value;
+    if(value){
+      url.searchParams.set("keyword", value);
+    } else {
+      url.searchParams.delete("keyword");
+    }
+    location.href = url.href;
+  })
+
+  const valueCurrent = url.searchParams.get("keyword");
+  if(valueCurrent) {
+    formSearch.keyword.value = valueCurrent.trim().replace(/\s+/g, " ");
+  }
+}
+// End Form Search
+
 
