@@ -142,3 +142,34 @@ export const editCategoryPatch = async (req : Request, res : Response) => {
     })
   }
 }
+
+export const deleteCategoryPatch = async (req : Request, res : Response) => {
+  try {
+    const id = await CategoryBlog.findById(req.params.id);
+    const category = await CategoryBlog.findById(id);
+
+    if(!category){
+      res.json({
+        code: "error",
+        message: "Danh mục bài viết không tồn tại!"
+      });
+      return;
+    }
+
+    await CategoryBlog.findByIdAndUpdate(id, {
+      deleted: true,
+      deletedAt: Date.now()
+    });
+
+    res.json({
+      code: "success",
+      message: "Xóa danh mục bài viết thành cong!"
+    })
+  } catch (error) {
+    console.log(error);
+    res.json({
+      code: "error",
+      message: "Dữ liệu không hợp lệ!"
+    });
+  }
+};

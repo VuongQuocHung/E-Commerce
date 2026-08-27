@@ -176,6 +176,32 @@ if(blogCategoryEditForm) {
         })
     });
 }
-
 // End Blog Category Edit Form
+
+// Button Api 
+const listButtonApi = document.querySelectorAll("[button-api]");
+console.log(listButtonApi);
+if(listButtonApi.length > 0){
+  listButtonApi.forEach(item => {
+    item.addEventListener("click", () => {
+      const api = item.getAttribute("data-api");
+      const method = item.getAttribute("data-method");
+      fetch(api, {
+        method: method || "GET"
+      })
+        .then(res => res.json())
+        .then(data => {
+          if(data.code == "error") {
+            notyf.error(data.message);
+          }
+          if(data.code == "success") {
+            drawNotify(data.code, data.message);
+            window.location.reload();
+          }
+        })
+    })
+  })
+}
+// End Button Api 
+
 
