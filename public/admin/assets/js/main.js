@@ -226,4 +226,24 @@ if(formSearch) {
 }
 // End Form Search
 
+// Pagination 
+const pagination = document.querySelector("[pagination]");
+if(pagination) {
+  const url = new URL(location.href);
+  pagination.addEventListener("change", (e) => {
+    const value = event.target.value;
+    if(value){
+      url.searchParams.set("page", value);
+    } else {
+      url.searchParams.delete("page");
+    }
+    location.href = url.href;
+  })
+
+  const valueCurrent = url.searchParams.get("page");
+  if(valueCurrent) {
+    pagination.value = valueCurrent;
+  }
+}
+// End Pagination
 

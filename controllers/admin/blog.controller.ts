@@ -12,6 +12,7 @@ export const category = async (req : Request, res : Response) => {
     deleted: false
   };
 
+  // Tìm kiếm
   if(req.query.keyword) {
     const keyword = slugify(`${req.query.keyword}`, {
       replacement: ' ',
@@ -20,9 +21,29 @@ export const category = async (req : Request, res : Response) => {
     const keywordRegex = new RegExp(keyword, "i"); // Khởi tạo bộ tìm kiếm
     find.search = keywordRegex;
   }
+  // Hết tìm kiếm 
+
+  // Phân trang 
+  const limit = 3;
+  let page = 1;
+  if(req.query.page && parseInt(`${req.query.page}`) > 0) {
+    page = parseInt(`${req.query.page}`);
+  }
+
+  const skip = (page - 1) * limit;
+  const totalRecord = await CategoryBlog.countDocuments(find);
+  const totalPage = Math.ceil(totalRecord / limit);
+  const pagination = {
+    totalRecord: totalRecord,
+    totalPage: totalPage,
+    skip: skip
+  }
+  // Hết phân trang
 
   const recordList: any = await CategoryBlog
     .find(find)
+    .limit(limit)
+    .skip(skip)
     .sort({
       createAt: "desc"
     });
@@ -36,13 +57,16 @@ export const category = async (req : Request, res : Response) => {
   
   res.render("admin/pages/blog-category", {
     pageTitle: "Danh mục bài viết",
-    recordList: recordList
+    recordList: recordList,
+    pagination: pagination
   });
 };
 
 
 export const createCategory = async (req : Request, res : Response) => {
-  const categoryList = await CategoryBlog.find({});
+  const categoryList = await CategoryBlog.find({
+    deleted: false
+  });
   const categoryTree = buildCategoryTree(categoryList, "");
   res.render("admin/pages/blog-category-create", {
     pageTitle: "Tạo danh mục bài viết",
@@ -95,7 +119,9 @@ export const editCategory = async (req : Request, res : Response) => {
       return;
     }
 
-    const categoryList = await CategoryBlog.find({});
+    const categoryList = await CategoryBlog.find({
+      deleted: false
+    });
     const categoryTree = buildCategoryTree(categoryList, "");
 
     res.render("admin/pages/blog-category-edit", {
