@@ -3,9 +3,16 @@ import FormData from 'form-data';
 import axios from 'axios';
 import Media from '../../models/media.model';
 
-export const fileManager = (req: Request, res: Response) => {
+export const fileManager = async (req: Request, res: Response) => {
+  const listFile = await Media
+    .find({})
+    .sort({
+      createdAt: "desc"
+    });
+
   res.render("admin/pages/file-manager", {
-    pageTitle: "Quản lý file"
+    pageTitle: "Quản lý file",
+    listFile: listFile
   });
 }
 
