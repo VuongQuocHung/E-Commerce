@@ -1,0 +1,54 @@
+
+extends ../layouts/default.pug
+
+block main
+  .card
+    .card-header
+      .row.align-items-center
+        .col
+          h4.card-title Danh sách file
+        // end col
+      // end row
+    // end card-header
+    .card-body.pt-0
+      .table-responsive
+        table.table.table-striped.mb-0
+          thead.table-light
+            tr
+              th Tên
+              th Ngày tạo
+              th Kích thước
+              th.text-end Hành động
+          tbody
+            tr
+              td
+                img(
+                  src="/admin/assets/images/users/avatar-3.jpg"
+                  class="rounded thumb-md me-1 d-inline"
+                )
+                span image.png
+              td 19:30 - 20/10/2025
+              td 10MB
+              td.text-end
+                a(href="#")
+                  i.las.la-copy.text-secondary.fs-18.ms-1
+                a(href="#")
+                  i.las.la-eye.text-secondary.fs-18.ms-1
+                a(href="#")
+                  i.las.la-download.text-secondary.fs-18.ms-1
+                a(href="#")
+                  i.las.la-pen.text-secondary.fs-18.ms-1
+                a( href="#")
+                  i.las.la-trash-alt.text-secondary.fs-18.ms-1
+    // end card-body
+  .card
+    .card-header
+      .row.align-items-center
+        .col
+          h4.card-title Upload file
+        // end col
+      // end row
+    // end card-header
+    .card-body.pt-0
+      div#uppy-upload
+    // end card-body

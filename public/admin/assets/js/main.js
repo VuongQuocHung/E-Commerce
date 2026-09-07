@@ -180,7 +180,6 @@ if(blogCategoryEditForm) {
 
 // Button Api 
 const listButtonApi = document.querySelectorAll("[button-api]");
-console.log(listButtonApi);
 if(listButtonApi.length > 0){
   listButtonApi.forEach(item => {
     item.addEventListener("click", () => {

@@ -4,7 +4,7 @@ import axios from 'axios';
 import Media from '../../models/media.model';
 
 export const fileManager = (req: Request, res: Response) => {
-  res.render("admin/pages/file-manage", {
+  res.render("admin/pages/file-manager", {
     pageTitle: "Quản lý file"
   });
 }
