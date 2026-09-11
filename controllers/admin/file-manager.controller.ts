@@ -2,13 +2,20 @@ import { Request, Response } from 'express';
 import FormData from 'form-data';
 import axios from 'axios';
 import Media from '../../models/media.model';
+import moment from 'moment';
+import { formatFileSize } from '../../helpers/format.helper';
 
 export const fileManager = async (req: Request, res: Response) => {
-  const listFile = await Media
+  const listFile: any = await Media
     .find({})
     .sort({
       createdAt: "desc"
     });
+
+  for(const item of listFile) {
+    item.createdAtFormat = moment(item.createdAt).format("HH:mm - DD/MM/YYYY");
+    item.sizeFormat = formatFileSize(item.size);
+  }
 
   res.render("admin/pages/file-manager", {
     pageTitle: "Quản lý file",

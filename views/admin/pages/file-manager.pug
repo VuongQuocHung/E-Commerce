@@ -28,8 +28,8 @@ block main
                     class="rounded thumb-md me-1 d-inline"
                   )
                   span #{item.filename}
-                td #{item.createdAt}
-                td #{item.size} bytes
+                td #{item.createdAtFormat}
+                td #{item.sizeFormat}
                 td.text-end
                   a(href="#")
                     i.las.la-copy.text-secondary.fs-18.ms-1
