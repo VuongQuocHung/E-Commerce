@@ -1,4 +1,5 @@
 extends ../layouts/default.pug
+include ../mixins/pagination.pug
 
 block main 
   .row
@@ -62,9 +63,5 @@ block main
                       )
                         i.las.la-trash-alt.text-secondary.fs-18
   
-          .row.mt-3
-            .col-lg-2.col-md-3.col-6
-              select.form-select(pagination)
-                - for(let i = 1; i <= pagination.totalPage; i++)
-                  option(value=i) Trang #{i}            
+          +pagination()            
   // end row

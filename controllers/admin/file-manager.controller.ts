@@ -6,11 +6,32 @@ import moment from 'moment';
 import { formatFileSize } from '../../helpers/format.helper';
 
 export const fileManager = async (req: Request, res: Response) => {
+  const find = {};
+
+  // Phân trang 
+  const limit = 3;
+  let page = 1;
+  if(req.query.page && parseInt(`${req.query.page}`) > 0) {
+    page = parseInt(`${req.query.page}`);
+  }
+
+  const skip = (page - 1) * limit;
+  const totalRecord = await Media.countDocuments(find);
+  const totalPage = Math.ceil(totalRecord / limit);
+  const pagination = {
+    totalRecord: totalRecord,
+    totalPage: totalPage,
+    skip: skip
+  }
+  // Hết phân trang
+
   const listFile: any = await Media
-    .find({})
+    .find(find)
+    .limit(limit)
+    .skip(skip)
     .sort({
       createdAt: "desc"
-    });
+    })
 
   for(const item of listFile) {
     item.createdAtFormat = moment(item.createdAt).format("HH:mm - DD/MM/YYYY");
@@ -19,7 +40,8 @@ export const fileManager = async (req: Request, res: Response) => {
 
   res.render("admin/pages/file-manager", {
     pageTitle: "Quản lý file",
-    listFile: listFile
+    listFile: listFile,
+    pagination: pagination
   });
 }
 
