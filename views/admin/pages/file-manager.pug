@@ -32,8 +32,11 @@ block main
                 td #{item.createdAtFormat}
                 td #{item.sizeFormat}
                 td.text-end
-                  a(href="#")
-                    i.las.la-copy.text-secondary.fs-18.ms-1
+                  a(
+                    href="javascript:;"
+                    button-copy
+                    data-value=`${item.folder}/${item.filename}`
+                    )
                   a(href="#")
                     i.las.la-eye.text-secondary.fs-18.ms-1
                   a(href="#")

@@ -246,3 +246,17 @@ if(pagination) {
 }
 // End Pagination
 
+// Button Copy
+const listButtonCopy = document.querySelectorAll("[button-copy]");
+console.log(listButtonCopy);
+if(listButtonCopy.length > 0){
+  listButtonCopy.forEach(item => {
+    item.addEventListener("click", ()=>{
+      const value = item.getAttribute("data-value");
+      navigator.clipboard.writeText(value);
+      notyf.success("Đã copy!");
+    })
+  })
+}
+// End Button Copy
+
