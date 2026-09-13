@@ -25,7 +25,7 @@ block main
               tr
                 td
                   img(
-                    src=`http://localhost:4000${item.folder}/${item.filename}`
+                    src=`${domainCDN}${item.folder}/${item.filename}`
                     class="rounded thumb-md me-1 d-inline"
                   )
                   span #{item.filename}

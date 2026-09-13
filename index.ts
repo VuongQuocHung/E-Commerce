@@ -6,7 +6,7 @@ dotenv.config(); // load biến môi trường từ .env
 
 import adminRoutes from "./routes/admin/index.route";
 import clientRoutes from "./routes/client/index.route";
-import { pathAdmin } from './configs/variable.config';
+import { pathAdmin, domainCDN } from './configs/variable.config';
 import { connectDB } from './configs/database.config';
 
 const app = express()
@@ -27,6 +27,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Tạo biến toàn cục trong file PUG
 app.locals.pathAdmin = pathAdmin
+app.locals.domainCDN = domainCDN
 app.locals.tinyMceApiKey = process.env.API_KEY_TinyMCE; 
 
 app.use(`/${pathAdmin}`, adminRoutes)
