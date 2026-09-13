@@ -9,7 +9,7 @@ export const fileManager = async (req: Request, res: Response) => {
   const find = {};
 
   // Phân trang 
-  const limit = 3;
+  const limit = 6;
   let page = 1;
   if(req.query.page && parseInt(`${req.query.page}`) > 0) {
     page = parseInt(`${req.query.page}`);

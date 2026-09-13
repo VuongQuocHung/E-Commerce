@@ -248,7 +248,6 @@ if(pagination) {
 
 // Button Copy
 const listButtonCopy = document.querySelectorAll("[button-copy]");
-console.log(listButtonCopy);
 if(listButtonCopy.length > 0){
   listButtonCopy.forEach(item => {
     item.addEventListener("click", ()=>{
@@ -260,3 +259,116 @@ if(listButtonCopy.length > 0){
 }
 // End Button Copy
 
+// Button Preview 
+const listButtonPreviewFile = document.querySelectorAll("[button-preview-file]");
+if(listButtonPreviewFile.length > 0){
+  const innerPreview = document.querySelector("#modalPreviewFile .inner-preview");
+  listButtonPreviewFile.forEach(item => {
+    item.addEventListener("click", () => {
+      const file = item.getAttribute("data-file");
+      const mimetype = item.getAttribute("data-mimetype");
+      console.log(mimetype);
+
+      // Ảnh
+      if (mimetype.includes("image")) {
+        innerPreview.innerHTML = `
+          <img src="${file}" width="100%" />
+        `;
+      }
+
+      // Video
+      else if (mimetype.includes("video")) {
+        innerPreview.innerHTML = `
+          <video width="100%" controls>
+            <source src="${file}">
+          </video>
+        `;
+      }
+
+      // Audio
+      else if (mimetype.includes("audio")) {
+        innerPreview.innerHTML = `
+          <audio width="100%" controls>
+            <source src="${file}">
+          </audio>
+        `;
+      }
+
+      // PDF
+      else if (mimetype.includes("pdf")) {
+        innerPreview.innerHTML = `
+          <iframe
+            src="${file}"
+            width="100%"
+            height="600px"
+            frameborder="0">
+          </iframe>
+        `;
+      }
+
+      // Word
+      else if (
+        mimetype.includes("word") ||
+        mimetype.includes("doc") ||
+        mimetype.includes("msword") ||
+        mimetype.includes("officedocument.wordprocessingml")
+      ) {
+        innerPreview.innerHTML = `
+          <iframe
+            src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(file)}"
+            width="100%"
+            height="600px"
+            frameborder="0">
+          </iframe>
+        `;
+      }
+
+      // Excel
+      else if (
+        mimetype.includes("excel") ||
+        mimetype.includes("spreadsheetml") ||
+        mimetype.includes("sheet") ||
+        mimetype.includes("csv")
+      ) {
+        innerPreview.innerHTML = `
+          <iframe
+            src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(file)}"
+            width="100%"
+            height="600px"
+            frameborder="0">
+          </iframe>
+        `;
+      }
+
+      // PowerPoint
+      else if (
+        mimetype.includes("powerpoint") ||
+        mimetype.includes("presentationml")
+      ) {
+        innerPreview.innerHTML = `
+          <iframe
+            src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(file)}"
+            width="100%"
+            height="600px"
+            frameborder="0">
+          </iframe>
+        `;
+      }
+
+      // Các file khác
+      else {
+        innerPreview.innerHTML = `
+          <div class="text-center p-4">
+            <p>Không hỗ trợ xem trước loại file này.</p>
+            <a href="${file}" download class="btn btn-primary">
+              Tải xuống
+            </a>
+          </div>
+        `;
+      }
+
+
+    })
+  })
+}
+// End Button Preview
