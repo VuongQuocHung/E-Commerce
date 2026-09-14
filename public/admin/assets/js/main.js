@@ -372,3 +372,51 @@ if(listButtonPreviewFile.length > 0){
   })
 }
 // End Button Preview
+
+// Button Change File Name
+const listButtonChangeFileName = document.querySelectorAll("[button-change-file-name]");
+if(listButtonChangeFileName.length > 0) {
+  const form = document.querySelector("#modalChangeFileName form");
+
+  // Bắt sự kiện click vào nút
+  listButtonChangeFileName.forEach(item => {
+    item.addEventListener("click", () => {
+      const fileId = item.getAttribute("data-file-id");
+      const fileName = item.getAttribute("data-file-name");
+      form.fileId.value = fileId;
+      form.fileName.value = fileName;
+    })
+  })
+
+  // Bắt sự kiện submit form
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const fileId = form.fileId.value;
+    const newFileName = form.fileName.value;
+    
+    const dataFinal = {
+      fileId: fileId,
+      newFileName: newFileName
+    };
+
+    fetch(`/${pathAdmin}/file-manager/change-file-name`, {
+      method: "PATCH",
+      body: JSON.stringify(dataFinal),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    })
+    .then(res => res.json())
+    .then(data => {
+      if(data.code == "error") {
+        notyf.error(data.message);
+      }
+
+      if(data.code == "success") {
+        drawNotify(data.code, data.message);
+        location.reload();
+      }
+    })
+  })
+}
+// End Button Change File Name

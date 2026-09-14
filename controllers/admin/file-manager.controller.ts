@@ -4,6 +4,7 @@ import axios from 'axios';
 import Media from '../../models/media.model';
 import moment from 'moment';
 import { formatFileSize } from '../../helpers/format.helper';
+import { domainCDN } from '../../configs/variable.config';
 
 export const fileManager = async (req: Request, res: Response) => {
   const find = {};
@@ -59,7 +60,7 @@ export const uploadPost = async (req: Request, res: Response) => {
       });
     });
 
-    const response = await axios.post('http://localhost:4000/file-manager/upload', formData, {
+    const response = await axios.post(`${domainCDN}/file-manager/upload`, formData, {
       headers: {
         ...formData.getHeaders(),
       }
@@ -80,6 +81,68 @@ export const uploadPost = async (req: Request, res: Response) => {
     })
   } catch (error) {
     console.log(error);
+    res.json({
+      code: "error",
+      message: "Dữ liệu không hợp lệ!"
+    });
+  }
+}
+
+export const changeFileNamePatch = async (req: Request, res: Response) => {
+  try {
+    const { fileId, newFileName } = req.body;
+
+    if(!fileId || !newFileName) {
+      res.json({
+        code: "error",
+        message: "Thiếu thông tin cần thiết!"
+      });
+      return;
+    }
+
+    const record = await Media.findOne({
+      _id: fileId
+    });
+
+    if(!record) {
+      res.json({
+        code: "error",
+        message: "Không tìm thấy file!"
+      });
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('oldFileName', record.filename);
+    formData.append('newFileName', newFileName);
+    formData.append('folder', record.folder);
+
+    const  response = await axios.patch(`${domainCDN}/file-manager/change-file-name`, formData, {
+      headers: {
+        ...formData.getHeaders(),
+      } // cần thiết để gửi đúng multipart/form-data
+    });
+    
+    if(response.data.code == "error") {
+      res.json({
+        code: "error",
+        message: response.data.message
+      })
+      return;
+    }
+
+    await Media.updateOne({
+      _id: fileId
+    }, {
+      filename: newFileName
+    });
+
+    res.json({
+      code: "success",
+      message: "Đã đổi tên file!"
+    });
+  } catch (error) {
+    console.error(error);
     res.json({
       code: "error",
       message: "Dữ liệu không hợp lệ!"

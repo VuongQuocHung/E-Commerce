@@ -15,4 +15,10 @@ router.post(
   fileManagerController.uploadPost
 );
 
+
+router.patch(
+  '/change-file-name', 
+  fileManagerController.changeFileNamePatch
+);
+
 export default router;
