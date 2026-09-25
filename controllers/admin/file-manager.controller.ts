@@ -149,3 +149,55 @@ export const changeFileNamePatch = async (req: Request, res: Response) => {
     });
   }
 }
+
+export const deleteFileDel = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    
+    const record = await Media.findOne({
+      _id: id
+    });
+
+    if(!record) {
+      res.json({
+        code: "error",
+        message: "Không tìm thấy file!"
+      });
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('fileName', record.filename);
+    formData.append('folder', record.folder);
+
+    const response = await axios.patch(`${domainCDN}/file-manager/delete-file`, formData, {
+      headers: {
+        ...formData.getHeaders(),
+      } // cần thiết để gửi đúng multipart/form-data
+    });
+    
+    if(response.data.code == "error") {
+      res.json({
+        code: "error",
+        message: response.data.message
+      })
+      return;
+    }
+
+    await Media.deleteOne({
+      _id: id
+    });
+    
+
+    res.json({
+      code: "success",
+      message: "Đã xóa file!"
+    });
+  } catch (error) {
+    console.error(error);
+    res.json({
+      code: "error",
+      message: "Dữ liệu không hợp lệ!"
+    });
+  }
+}

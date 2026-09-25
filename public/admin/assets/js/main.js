@@ -420,3 +420,37 @@ if(listButtonChangeFileName.length > 0) {
   })
 }
 // End Button Change File Name
+
+// Button Delete File
+const listButtonDeleteFile = document.querySelectorAll("[button-delete-file]");
+if(listButtonDeleteFile.length > 0) {
+
+  // Bắt sự kiện click vào nút
+  listButtonDeleteFile.forEach(item => {
+    item.addEventListener("click", () => {
+      const fileId = item.getAttribute("data-file-id");
+      const fileName = item.getAttribute("data-file-name");
+
+      const isConfirm = confirm(`Xác nhận xóa file ${fileName} ?`);
+      if(!isConfirm) {
+        return;
+      }
+
+      fetch(`/${pathAdmin}/file-manager/delete-file/${fileId}`, {
+        method: "DELETE"
+      })
+        .then(res => res.json())
+        .then(data => {
+          if(data.code == "error") {
+            notyf.error(data.message);
+          }
+
+          if(data.code == "success") {
+            drawNotify(data.code, data.message);
+            location.reload();
+          }
+        })
+    })
+  })
+}
+// End Button Delete File 
