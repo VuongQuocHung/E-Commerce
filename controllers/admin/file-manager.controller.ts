@@ -12,7 +12,7 @@ export const fileManager = async (req: Request, res: Response) => {
   // Phân trang 
   const limit = 6;
   let page = 1;
-  if(req.query.page && parseInt(`${req.query.page}`) > 0) {
+  if (req.query.page && parseInt(`${req.query.page}`) > 0) {
     page = parseInt(`${req.query.page}`);
   }
 
@@ -26,6 +26,7 @@ export const fileManager = async (req: Request, res: Response) => {
   }
   // Hết phân trang
 
+  // Danh sách file
   const listFile: any = await Media
     .find(find)
     .limit(limit)
@@ -34,14 +35,28 @@ export const fileManager = async (req: Request, res: Response) => {
       createdAt: "desc"
     })
 
-  for(const item of listFile) {
+  for (const item of listFile) {
     item.createdAtFormat = moment(item.createdAt).format("HH:mm - DD/MM/YYYY");
     item.sizeFormat = formatFileSize(item.size);
   }
 
+  // Hết danh sách filedata
+
+  // Danh sách folder 
+  let listFolder = [];
+  const response = await axios.get(`${domainCDN}/file-manager/folder/list`);
+  if (response.data.code === "success") {
+    listFolder = response.data.listFolder;
+    for (const item of listFolder) {
+      item.createdAtFormat = moment(item.createdAt).format("HH:mm - DD/MM/YYYY");
+    }
+  }
+  // Hết danh sách folder
+
   res.render("admin/pages/file-manager", {
     pageTitle: "Quản lý file",
     listFile: listFile,
+    listFolder: listFolder,
     pagination: pagination
   });
 }
@@ -66,7 +81,7 @@ export const uploadPost = async (req: Request, res: Response) => {
       }
     });
 
-    if(response.data.code === "error") {
+    if (response.data.code === "error") {
       return res.json({
         code: "error",
         message: response.data.message
@@ -92,7 +107,7 @@ export const changeFileNamePatch = async (req: Request, res: Response) => {
   try {
     const { fileId, newFileName } = req.body;
 
-    if(!fileId || !newFileName) {
+    if (!fileId || !newFileName) {
       res.json({
         code: "error",
         message: "Thiếu thông tin cần thiết!"
@@ -104,7 +119,7 @@ export const changeFileNamePatch = async (req: Request, res: Response) => {
       _id: fileId
     });
 
-    if(!record) {
+    if (!record) {
       res.json({
         code: "error",
         message: "Không tìm thấy file!"
@@ -117,13 +132,13 @@ export const changeFileNamePatch = async (req: Request, res: Response) => {
     formData.append('newFileName', newFileName);
     formData.append('folder', record.folder);
 
-    const  response = await axios.patch(`${domainCDN}/file-manager/change-file-name`, formData, {
+    const response = await axios.patch(`${domainCDN}/file-manager/change-file-name`, formData, {
       headers: {
         ...formData.getHeaders(),
       } // cần thiết để gửi đúng multipart/form-data
     });
-    
-    if(response.data.code == "error") {
+
+    if (response.data.code == "error") {
       res.json({
         code: "error",
         message: response.data.message
@@ -153,12 +168,12 @@ export const changeFileNamePatch = async (req: Request, res: Response) => {
 export const deleteFileDel = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    
+
     const record = await Media.findOne({
       _id: id
     });
 
-    if(!record) {
+    if (!record) {
       res.json({
         code: "error",
         message: "Không tìm thấy file!"
@@ -175,8 +190,8 @@ export const deleteFileDel = async (req: Request, res: Response) => {
         ...formData.getHeaders(),
       } // cần thiết để gửi đúng multipart/form-data
     });
-    
-    if(response.data.code == "error") {
+
+    if (response.data.code == "error") {
       res.json({
         code: "error",
         message: response.data.message
@@ -187,11 +202,53 @@ export const deleteFileDel = async (req: Request, res: Response) => {
     await Media.deleteOne({
       _id: id
     });
-    
+
 
     res.json({
       code: "success",
       message: "Đã xóa file!"
+    });
+  } catch (error) {
+    console.error(error);
+    res.json({
+      code: "error",
+      message: "Dữ liệu không hợp lệ!"
+    });
+  }
+}
+
+export const createFolderPost = async (req: Request, res: Response) => {
+  try {
+    const { folderName } = req.body;
+
+    if (!folderName) {
+      res.json({
+        code: "error",
+        message: 'Vui lòng gửi kèm tên thư mục!'
+      });
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('folderName', folderName);
+
+    const response = await axios.post(`${domainCDN}/file-manager/create/folder`, formData, {
+      headers: {
+        ...formData.getHeaders(),
+      } // cần thiết để gửi đúng multipart/form-data
+    });
+
+    if (response.data.code === "error") {
+      res.json({
+        code: "error",
+        message: response.data.message
+      });
+      return;
+    }
+
+    res.json({
+      code: "success",
+      message: response.data.message
     });
   } catch (error) {
     console.error(error);

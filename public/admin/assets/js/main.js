@@ -129,7 +129,7 @@ if (btnGenerateSlug) {
 
 // Blog Category Edit Form
 const blogCategoryEditForm = document.querySelector('#blogCategoryEditForm');
-if(blogCategoryEditForm) {
+if (blogCategoryEditForm) {
   const validator = new JustValidate('#blogCategoryEditForm');
 
   validator
@@ -160,17 +160,17 @@ if(blogCategoryEditForm) {
       formData.append("parent", parent);
       formData.append("status", status);
       formData.append("description", description);
-      
+
       fetch(`/${pathAdmin}/blog/category/edit/${id}`, {
         method: "PATCH",
         body: formData
       })
         .then(res => res.json())
         .then(data => {
-          if(data.code == "error") {
+          if (data.code == "error") {
             notyf.error(data.message);
           }
-          if(data.code == "success") {
+          if (data.code == "success") {
             notyf.success(data.message);
           }
         })
@@ -180,7 +180,7 @@ if(blogCategoryEditForm) {
 
 // Button Api 
 const listButtonApi = document.querySelectorAll("[button-api]");
-if(listButtonApi.length > 0){
+if (listButtonApi.length > 0) {
   listButtonApi.forEach(item => {
     item.addEventListener("click", () => {
       const api = item.getAttribute("data-api");
@@ -190,10 +190,10 @@ if(listButtonApi.length > 0){
       })
         .then(res => res.json())
         .then(data => {
-          if(data.code == "error") {
+          if (data.code == "error") {
             notyf.error(data.message);
           }
-          if(data.code == "success") {
+          if (data.code == "success") {
             drawNotify(data.code, data.message);
             window.location.reload();
           }
@@ -205,12 +205,12 @@ if(listButtonApi.length > 0){
 
 // Form Search 
 const formSearch = document.querySelector("[formSearch]");
-if(formSearch) {
+if (formSearch) {
   const url = new URL(location.href);
   formSearch.addEventListener("submit", (e) => {
     e.preventDefault();
     const value = e.target.keyword.value;
-    if(value){
+    if (value) {
       url.searchParams.set("keyword", value);
     } else {
       url.searchParams.delete("keyword");
@@ -219,7 +219,7 @@ if(formSearch) {
   })
 
   const valueCurrent = url.searchParams.get("keyword");
-  if(valueCurrent) {
+  if (valueCurrent) {
     formSearch.keyword.value = valueCurrent.trim().replace(/\s+/g, " ");
   }
 }
@@ -227,11 +227,11 @@ if(formSearch) {
 
 // Pagination 
 const pagination = document.querySelector("[pagination]");
-if(pagination) {
+if (pagination) {
   const url = new URL(location.href);
   pagination.addEventListener("change", (e) => {
     const value = event.target.value;
-    if(value){
+    if (value) {
       url.searchParams.set("page", value);
     } else {
       url.searchParams.delete("page");
@@ -240,7 +240,7 @@ if(pagination) {
   })
 
   const valueCurrent = url.searchParams.get("page");
-  if(valueCurrent) {
+  if (valueCurrent) {
     pagination.value = valueCurrent;
   }
 }
@@ -248,9 +248,9 @@ if(pagination) {
 
 // Button Copy
 const listButtonCopy = document.querySelectorAll("[button-copy]");
-if(listButtonCopy.length > 0){
+if (listButtonCopy.length > 0) {
   listButtonCopy.forEach(item => {
-    item.addEventListener("click", ()=>{
+    item.addEventListener("click", () => {
       const value = item.getAttribute("data-value");
       navigator.clipboard.writeText(value);
       notyf.success("Đã copy!");
@@ -261,7 +261,7 @@ if(listButtonCopy.length > 0){
 
 // Button Preview 
 const listButtonPreviewFile = document.querySelectorAll("[button-preview-file]");
-if(listButtonPreviewFile.length > 0){
+if (listButtonPreviewFile.length > 0) {
   const innerPreview = document.querySelector("#modalPreviewFile .inner-preview");
   listButtonPreviewFile.forEach(item => {
     item.addEventListener("click", () => {
@@ -375,7 +375,7 @@ if(listButtonPreviewFile.length > 0){
 
 // Button Change File Name
 const listButtonChangeFileName = document.querySelectorAll("[button-change-file-name]");
-if(listButtonChangeFileName.length > 0) {
+if (listButtonChangeFileName.length > 0) {
   const form = document.querySelector("#modalChangeFileName form");
 
   // Bắt sự kiện click vào nút
@@ -393,7 +393,7 @@ if(listButtonChangeFileName.length > 0) {
     event.preventDefault();
     const fileId = form.fileId.value;
     const newFileName = form.fileName.value;
-    
+
     const dataFinal = {
       fileId: fileId,
       newFileName: newFileName
@@ -406,24 +406,24 @@ if(listButtonChangeFileName.length > 0) {
         "Content-Type": "application/json",
       },
     })
-    .then(res => res.json())
-    .then(data => {
-      if(data.code == "error") {
-        notyf.error(data.message);
-      }
+      .then(res => res.json())
+      .then(data => {
+        if (data.code == "error") {
+          notyf.error(data.message);
+        }
 
-      if(data.code == "success") {
-        drawNotify(data.code, data.message);
-        location.reload();
-      }
-    })
+        if (data.code == "success") {
+          drawNotify(data.code, data.message);
+          location.reload();
+        }
+      })
   })
 }
 // End Button Change File Name
 
 // Button Delete File
 const listButtonDeleteFile = document.querySelectorAll("[button-delete-file]");
-if(listButtonDeleteFile.length > 0) {
+if (listButtonDeleteFile.length > 0) {
 
   // Bắt sự kiện click vào nút
   listButtonDeleteFile.forEach(item => {
@@ -432,7 +432,7 @@ if(listButtonDeleteFile.length > 0) {
       const fileName = item.getAttribute("data-file-name");
 
       const isConfirm = confirm(`Xác nhận xóa file ${fileName} ?`);
-      if(!isConfirm) {
+      if (!isConfirm) {
         return;
       }
 
@@ -441,11 +441,11 @@ if(listButtonDeleteFile.length > 0) {
       })
         .then(res => res.json())
         .then(data => {
-          if(data.code == "error") {
+          if (data.code == "error") {
             notyf.error(data.message);
           }
 
-          if(data.code == "success") {
+          if (data.code == "success") {
             drawNotify(data.code, data.message);
             location.reload();
           }
@@ -454,3 +454,40 @@ if(listButtonDeleteFile.length > 0) {
   })
 }
 // End Button Delete File 
+
+// Form Create Folder 
+const formCreateFolder = document.querySelector("[form-create-folder]");
+if (formCreateFolder) {
+  formCreateFolder.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const folderName = formCreateFolder.folderName.value;
+    if (!folderName) {
+      notyf.error("Vui lòng nhập tên thư mục!");
+      return;
+    }
+
+    const dataFolder = {
+      folderName: folderName
+    };
+
+    fetch(`/${pathAdmin}/file-manager/folder/create`, {
+      method: "POST",
+      body: JSON.stringify(dataFolder),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.code == "error") {
+          notyf.error(data.message);
+        }
+
+        if (data.code == "success") {
+          drawNotify(data.code, data.message);
+          location.reload();
+        }
+      })
+  })
+}
+// End Form Create Folder

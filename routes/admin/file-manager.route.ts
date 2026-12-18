@@ -10,19 +10,25 @@ const upload = multer();
 router.get('/', fileManagerController.fileManager);
 
 router.post(
-  '/upload', 
-  upload.array('files'), 
+  '/upload',
+  upload.array('files'),
   fileManagerController.uploadPost
 );
 
 
 router.patch(
-  '/change-file-name', 
+  '/change-file-name',
   fileManagerController.changeFileNamePatch
 );
 
 router.delete(
-  '/delete-file/:id', 
+  '/delete-file/:id',
   fileManagerController.deleteFileDel
 )
+
+router.post(
+  '/folder/create',
+  fileManagerController.createFolderPost
+);
+
 export default router;
